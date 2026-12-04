@@ -50,6 +50,22 @@ rm -rf /tmp/OpenClash
 
 echo "OpenClash v0.47.156 installed successfully!"
 
+# 更新 Passwall 官方最新版源码
+rm -rf package/porxy/luci-app-passwall
+
+git clone \
+    --depth 1 \
+    --single-branch \
+    https://github.com/Openwrt-Passwall/openwrt-passwall \
+    /tmp/openwrt-passwall
+
+cp -a /tmp/openwrt-passwall/luci-app-passwall package/porxy/
+
+rm -rf /tmp/openwrt-passwall
+
+# 检查版本
+grep -E '^PKG_VERSION:=' package/porxy/luci-app-passwall/Makefile
+
 rm -rf feeds/luci/applications/{luci-app-dockerman,luci-app-samba4,luci-app-aria2,luci-app-diskman}
 rm -rf feeds/packages/net/{samba4,v2ray-geodata,mosdns,sing-box,aria2,ariang,adguardhome}
 
